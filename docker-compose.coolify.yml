@@ -40,8 +40,8 @@ services:
       test: ['CMD', 'wget', '-q', '--spider', 'http://localhost:8081/health']
       interval: 30s
       timeout: 10s
-      retries: 3
-      start_period: 60s
+      retries: 5
+      start_period: 120s
 
   frontend:
     build:
@@ -61,11 +61,11 @@ services:
       - API_VER=/api/v1
       - MCP_BASE_URL=${MCP_BASE_URL:-https://dinero.feft.dev}
     healthcheck:
-      test: ['CMD', 'wget', '-q', '--spider', 'http://localhost:80/']
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 30s
+      test: ['CMD', 'wget', '-q', '--spider', 'http://127.0.0.1:80/dashboard']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
   db:
     image: postgres:16-alpine
